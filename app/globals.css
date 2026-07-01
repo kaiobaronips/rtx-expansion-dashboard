@@ -1,26 +1,71 @@
 @import "tailwindcss";
+@import "../src/styles/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-obsidian: var(--ds-color-background);
+  --color-surface: #FFFFFF;
+  --color-raised: var(--ds-color-surface-muted);
+  --color-ash: var(--ds-color-border);
+  --color-ash-soft: var(--ds-color-border);
+  --color-text: var(--ds-color-foreground);
+  --color-text-secondary: var(--ds-color-base-500);
+  --color-text-muted: var(--ds-color-muted-foreground);
+  --color-text-faint: var(--ds-color-subtle-foreground);
+  --color-accent: var(--ds-color-primary);
+  --color-accent-soft: var(--ds-color-primary-hover);
+  --color-purple: var(--ds-color-blue-400);
+  --color-purple-deep: var(--ds-color-primary);
+  --color-blue: var(--ds-color-primary);
+  --color-pink: #fa3abf;
+  --color-amber: #71B62B;
+  --color-success: #15803D;
+  --color-error: #f43f5e;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ds-color-background);
+  color: var(--ds-color-foreground);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: var(--ds-text-body-sm-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: var(--ds-text-heading-sm-letter-spacing);
+}
+
+.lucide {
+  stroke-width: 1.5;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ds-color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ds-color-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-color-subtle-foreground);
 }
